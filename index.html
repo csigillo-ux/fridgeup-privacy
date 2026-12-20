@@ -53,6 +53,12 @@
             gap: 10px;
         }
         h2 .icon { font-size: 1.3rem; }
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin: 18px 0 8px;
+        }
         p { color: #3a3a3c; margin-bottom: 10px; }
         p:last-child { margin-bottom: 0; }
         ul {
@@ -80,6 +86,16 @@
             margin-bottom: 10px;
         }
         .highlight p { color: #166534; margin: 0; font-weight: 500; }
+        .platform {
+            display: inline-block;
+            background: #e8e8ed;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            color: #6e6e73;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
         a { color: #007aff; text-decoration: none; }
         a:hover { text-decoration: underline; }
         .footer {
@@ -107,114 +123,108 @@
         <h1>FridgeUp!</h1>
         <p class="subtitle">Privacy Policy</p>
         <br>
-        <span class="last-updated">Last updated: November 2026</span>
+        <span class="last-updated">Last updated: December 2026</span>
     </div>
 
     <div class="card">
         <div class="highlight">
-            <p>🔒 FridgeUp! has no sign-up: we never ask for your email, a password or any login. Your food list stays on your device — and, on iOS, if you switch on iCloud sync, in your own private iCloud space. The only name the app ever asks for is a display name, if you create or join a Shared fridge: in that case the group's food list is stored on our server (see "Shared Fridge" below). Besides that, the only things that leave your device are anonymous usage statistics and, when you scan a barcode, the barcode number — both described below.</p>
+            <p>🔒 FridgeUp! has no sign-up: we never ask for your email, a password or any login. Your food list stays on your device. The only name the app asks for is a display name, and only if you create or join a Shared fridge: then the group's food list and display names are stored on our server (see "Shared Fridge" below). Otherwise, the only things that leave your device are anonymous usage statistics, which you can turn off in Settings, and the barcode number when you scan a product (see "Barcode Lookup").</p>
         </div>
-        <p>This Privacy Policy describes how FridgeUp! ("the App"), developed by Carmelo Sigilló and available on iOS and Android, handles your information. We are committed to protecting your privacy on both platforms.</p>
+        <p>This Privacy Policy describes how FridgeUp! ("the App"), developed by Carmelo Sigilló and available on iOS and Android, handles your information.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">📱</span> Data Stored on Your Device</h2>
-        <p>All data you enter in FridgeUp! (food items, expiration dates, emojis, settings) is stored <strong>on your device</strong>, using your device's own local storage. Your food items leave your device only if you enable iCloud sync (iOS only) or create or join a Shared fridge. Scanning a barcode sends only the barcode number (see "Barcode Lookup"), and, on iOS, a few small items are kept in your private iCloud even when iCloud sync is off (see "iCloud Sync").</p>
+        <p>All data you enter in FridgeUp! (food items, expiry dates, emoji, lists, settings) is stored <strong>on your device</strong>, in the app's own local storage. It is removed when you uninstall the app. Your food items leave your device only if you create or join a Shared fridge (see below) or, on iOS only, if you turn on iCloud sync.</p>
     </div>
 
     <div class="card">
-        <h2><span class="icon">☁️</span> iCloud Sync (Optional, free for everyone)</h2>
-        <p>On iOS, FridgeUp! offers an optional, always-free way to keep your food list in sync across your own devices. It uses your own private iCloud account, subject to Apple's iCloud Privacy Policy. It is disabled by default, can be turned on or off at any time from the app's Settings, and is not tied to any purchase.</p>
-        <p style="margin-top: 12px;"><strong>Even when iCloud Sync is off</strong>, two small things are kept in your private iCloud so that they follow you across your devices: the product names and emoji you teach the barcode scanner (up to 500), and a small status flag related to the 2026 launch offer.</p>
-        <p style="margin-top: 12px;">All of this lives in your private iCloud, which is provided by Apple. It is never accessible to us.</p>
+        <h2><span class="icon">☁️</span> iCloud Sync <span class="platform">iOS only</span></h2>
+        <p>On iOS, FridgeUp! offers an optional, always-free way to keep your food list in sync across your own devices. It uses your own private iCloud account, subject to Apple's iCloud Privacy Policy. It is off by default, can be turned on or off at any time in the app's Settings, and is not tied to any purchase.</p>
+        <p style="margin-top: 12px;">Even when iCloud sync is off, two small things are kept in your private iCloud so that they follow you across your iOS devices: the product names you typed for barcodes the app could not find (up to 500), and a small flag related to the launch offer. Only you can access them; we cannot.</p>
+        <p style="margin-top: 12px;">Android has no iCloud sync. On Android, the same product names are kept only on your device.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">👨‍👩‍👧</span> Shared Fridge (Optional, since version 1.3)</h2>
-        <p>If you create a group or join one, the following is stored in <strong>Firebase Realtime Database</strong>, operated by Google, in the <strong>europe-west1</strong> region (Europe):</p>
+        <p>Nothing in this section happens unless you create a group or join one. If you do, the following is stored on <strong>Google Firebase Realtime Database</strong>, a service operated by Google, so that members can see the same list in real time:</p>
         <ul>
-            <li>the group's food items (name, expiry date, emoji, list, quantity, "opened" status with its dates, who added them, and when they were last changed)</li>
+            <li>the group's food items: name, expiry date, emoji, list (fridge, freezer or pantry), quantity, whether the item was opened and when, who added it, and when it was last changed</li>
             <li>the display name you choose to show to the other members</li>
-            <li>an anonymous identifier generated by Firebase Authentication (no email, no login)</li>
-            <li>the invite code and the group's data (owner, creation date, members and removed people)</li>
+            <li>an anonymous identifier generated by Firebase Authentication (no email, no password, no login)</li>
+            <li>the group's data: invite code, owner, creation date, and its members</li>
         </ul>
-        <p style="margin-top: 12px;">The app asks you for a display name when you create or join a group. This data is visible to the members of the group and is used only to make sharing work: we do not use it for advertising or tracking and we do not sell it. We use Firebase only for this purpose — not for analytics or advertising. As with any online service, Google's servers see the IP address your device connects from. On iOS, the app also opens a connection to Firebase every time it starts, even if you are not in a group. When you are not in a group, that connection sends no food items, names or identifiers — only your IP address and basic technical information (the Firebase version, your iOS version, the device type such as "iPhone", and the app's identifier). Firebase's software in the app also reports this kind of technical information to Google, and Firebase declares it as not linked to your identity.</p>
-        <p style="margin-top: 12px;">Items you remove in the app are marked as deleted but may remain in our database. We do not currently delete groups or items automatically: group data stays in our database until we permanently delete it on request (see "Your Rights and Deleting Your Data" below). While you are in a group, iCloud sync of your food list is paused. If you neither create nor join a group, none of the group data listed above leaves your device. For how Google handles data, see <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p>
+        <p style="margin-top: 12px;">This data is visible to the members of your group and is used only to make sharing work. We do not use it for advertising, tracking or analytics, and we do not sell it. As with any online service, Google's servers see the IP address your device connects from. For how Google handles data, see <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p>
+        <h3>Leaving a group</h3>
+        <p>You can leave a group at any time in the app. This removes your name and your membership from the group's member list. The food items you added stay in the group, for the other members. If you ask us to delete your data, we also remove the link between you and those items (see "Your Rights and Deleting Your Data").</p>
+        <p style="margin-top: 12px;"><strong>iOS only:</strong> the iOS app also connects to Firebase each time it starts, even if you are not in a group. In that case it sends only the IP address and basic technical information (app version, system version, device type). It sends no food items, names or identifiers. Android connects to Firebase only if you are in a group.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">🔎</span> Barcode Lookup (Open Food Facts)</h2>
-        <p>When you scan a barcode, FridgeUp! sends <strong>only the barcode number</strong> to the public <strong>Open Food Facts</strong> database (world.openfoodfacts.org) to find the product name. No photo, food list or other data is sent with it. As with any online service, the server also sees the IP address your device connects from and standard technical request information (such as the app and system version). If the product is not in the database, the app asks you to type the name yourself; the name you type is then remembered on your device and, on iOS, in your private iCloud (see "iCloud Sync"). For how Open Food Facts handles data, see its own privacy information on its website.</p>
+        <p>When you scan a barcode, FridgeUp! sends <strong>only the barcode number</strong> to the public <strong>Open Food Facts</strong> database (world.openfoodfacts.org) to find the product name. No photo, food list or other data is sent with it. As with any online service, the server also sees the IP address your device connects from and standard technical request information. If the product is not in the database, the app asks you to type the name; that name is then kept on your device. For how Open Food Facts handles data, see its own privacy information on its website.</p>
     </div>
 
     <div class="card">
-        <h2><span class="icon">📊</span> Analytics (TelemetryDeck)</h2>
-        <p>FridgeUp! sends anonymous usage statistics to <strong>TelemetryDeck</strong>, a privacy-first analytics service, so we can see which features people actually use. It:</p>
-        <ul>
-            <li>Does <strong>not</strong> collect your name, email or any contact detail</li>
-            <li>Does <strong>not</strong> use cookies, advertising IDs or device fingerprinting</li>
-            <li>Does <strong>not</strong> track you across other apps or websites</li>
-            <li>Is, according to TelemetryDeck, GDPR compliant</li>
-        </ul>
-        <p style="margin-top: 12px;">What we receive is a short list of event names — for example: app launched, food item added or consumed, theme changed, Pro purchased — sometimes with a simple value, such as which list an item was added to (fridge, freezer or pantry), the theme you chose, whether iCloud sync is on, the size of a tip, a simple count (for example how many items a grouped reminder contains), or the date and time you accepted the app's disclaimer. Events may also include the app's version and build number, so we can tell which version of the app they come from. <strong>These statistics never include food names, expiry dates, photos or any personal content.</strong></p>
-        <p style="margin-top: 12px;">To tell one installation apart from another, each event carries a device identifier. FridgeUp! takes an identifier your device's operating system assigns to apps on it (identifierForVendor on iOS, or a comparable identifier on Android) and converts it into an irreversible hash <em>before</em> it leaves your device. We cannot turn that hash back into your device or you — and since we hold no account of any kind, there is nothing for it to be linked to.</p>
+        <h2><span class="icon">📊</span> Anonymous Statistics (TelemetryDeck)</h2>
+        <p>FridgeUp! can send anonymous usage statistics to <strong>TelemetryDeck</strong>, a privacy-focused analytics service, so we can see which features people use. <strong>You can turn them off at any time in Settings</strong> (switch "Anonymous statistics"). When the switch is off, nothing is sent.</p>
+        <p style="margin-top: 12px;">The statistics contain only a short list of event names, with simple values. For example: the app was opened; an item was added (to the fridge, freezer or pantry), consumed, deleted or opened; a date was suggested for fresh produce; the theme or icon was changed; a group was created, joined or left; an invitation was shared (by QR code, by copying the code or by sharing it); a paywall was shown and from where; a barcode lookup found or did not find a product; a Pro purchase or a free Pro activation happened; a tip was sent (its size); the disclaimer was accepted (its date and time). Each event also includes the app's version and build number, so we can tell which version it comes from.</p>
+        <p style="margin-top: 12px;"><strong>The statistics never include food names, expiry dates, photos, group names or any other content you wrote.</strong> They do not include an advertising ID, and the app does not use cookies or device fingerprinting for them. We do not use them to track you across other apps or websites.</p>
+        <p style="margin-top: 12px;">To tell one installation from another without knowing who you are, each event carries an identifier. The app turns it into an irreversible hash <em>before</em> anything leaves your device: on Android, a hash of your Android ID combined with a random value generated on your device (or a random value, if Android does not provide an ID); on iOS, a hash of the identifier iOS assigns to the app. We cannot turn that hash back into your device or into you.</p>
+        <p style="margin-top: 12px;"><strong>iOS only:</strong> the iOS statistics also say whether iCloud sync is on, as a simple yes or no.</p>
+        <p style="margin-top: 12px;"><strong>iOS only:</strong> Apple itself may collect crash and performance data from apps installed on your device, as described in Apple's privacy policy. FridgeUp! does not add anything to it.</p>
         <p style="margin-top: 12px;">For more information, see <a href="https://telemetrydeck.com/privacy/" target="_blank">TelemetryDeck's Privacy Policy</a>.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">📷</span> Camera Access</h2>
-        <p>FridgeUp! requests access to your camera solely to scan barcodes and expiration dates on food packaging. Images captured by the camera are:</p>
-        <ul>
-            <li>Processed entirely on your device</li>
-            <li>Never uploaded to any server</li>
-            <li>Immediately discarded after processing</li>
-        </ul>
-        <p style="margin-top: 12px;">The only thing that can leave your device when you scan is the barcode number (see "Barcode Lookup" above).</p>
+        <p>FridgeUp! asks for camera access only to scan barcodes and expiry dates on food packaging. Images captured by the camera are processed on your device, are never uploaded to any server, and are discarded immediately after processing. The only thing that can leave your device when you scan is the barcode number (see "Barcode Lookup").</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">🔔</span> Notifications</h2>
-        <p>If you enable notifications, FridgeUp! schedules local reminders about expiring food items. These notifications are generated and delivered entirely on your device. No notification data is sent to any external server.</p>
+        <p>If you turn on notifications, FridgeUp! schedules local reminders about food that is about to expire, and a reminder for items to check. These are created and shown on your device. No notification data is sent to any server.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">💳</span> Purchases</h2>
-        <p>In-app purchases (FridgeUp! PRO and tips) are processed exclusively through the app store you downloaded FridgeUp! from — Apple's App Store on iOS, or Google Play on Android. We do not collect or store any payment information ourselves. All transactions are handled by Apple or Google and subject to <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's Privacy Policy</a> or <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>, respectively.</p>
+        <p>In-app purchases (FridgeUp! Pro and tips) are handled only by the store you downloaded the app from: Google Play on Android, the App Store on iOS. We do not collect or store payment information. Transactions are subject to <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a> or <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's Privacy Policy</a>, respectively.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">👶</span> Children's Privacy</h2>
-        <p>FridgeUp! is not directed at children and does not knowingly collect information from children under the age of 13. The app has no sign-up and asks for no email address or contact details; apart from an anonymous identifier, the only personal detail it can store on a server is the display name a user freely chooses in a Shared fridge.</p>
-        <p style="margin-top: 12px;"><strong>Age range from Google Play (Android).</strong> In some regions (for example California and Brazil), Google Play shares an age range with apps, as required by law. If this happens, FridgeUp! only receives the age range. It does not store it, does not send it to us or to anyone else, and does not use it for anything else.</p>
+        <p>FridgeUp! is not directed at children and does not knowingly collect information from children under 13. The app has no sign-up and asks for no email address or contact details. The only personal detail it can send to a server is the display name a user freely chooses in a Shared fridge.</p>
+        <p style="margin-top: 12px;"><strong>Age range from Google Play (Android).</strong> In some regions, Google Play shares an age range with apps, as required by law. If this happens, FridgeUp! receives only the age range. It does not store it, does not send it to us or to anyone else, and does not use it for anything.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">🗑️</span> Your Rights and Deleting Your Data</h2>
-        <p>You can ask us at any time what we hold about you and have it deleted. Write to <a href="mailto:fridgeup.ios@gmail.com">fridgeup.ios@gmail.com</a> (iOS app) or <a href="mailto:fridgeup.android@gmail.com">fridgeup.android@gmail.com</a> (Android app) and include the invite code of your group (shown in the Shared fridge section of the app's Settings) and the display name you used. <strong>We reply within 30 days.</strong></p>
+        <p>You can ask us at any time what we hold about you, and to delete it. Write to <a href="mailto:fridgeup.android@gmail.com">fridgeup.android@gmail.com</a> (Android app) or <a href="mailto:fridgeup.ios@gmail.com">fridgeup.ios@gmail.com</a> (iOS app). Include the invite code of your group and the display name you used in it, so we can find your data. <strong>We reply within 30 days.</strong></p>
+        <p style="margin-top: 12px;">When we receive a valid request, we:</p>
         <ul>
-            <li>Because we have no accounts, we can only find your data through the invite code and the display name.</li>
-            <li>In the app you can leave a group at any time. This removes you from the member list; the food items you added stay in the group's data (and remain visible to the other members while they are on the list) until we permanently delete them on request.</li>
-            <li>Data on your device is yours: deleting the app removes it. Data in your iCloud is managed through your Apple account.</li>
-            <li>The anonymous usage statistics cannot be traced back to you (see Analytics), so we cannot look up or delete individual events.</li>
+            <li>remove your display name and your membership from the group;</li>
+            <li>delete the anonymous identifier linked to you in that group;</li>
+            <li>remove the link between you and the food items you added, so that they no longer show who added them. The items themselves stay in the group, because the other members use them.</li>
         </ul>
+        <p style="margin-top: 12px;">Because the app has no accounts, we can find your data only through the invite code and the display name. We cannot find or delete anonymous statistics events, because they cannot be linked to you.</p>
+        <p style="margin-top: 12px;">Deleting the app removes the data stored on your device. Data in your iCloud, on iOS, is managed through your Apple account.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">✏️</span> Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date. Continued use of the app after changes constitutes your acceptance of the new policy.</p>
+        <p>We may update this Privacy Policy from time to time. Changes are shown on this page with an updated date.</p>
     </div>
 
     <div class="card">
         <h2><span class="icon">✉️</span> Contact</h2>
-        <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-        <p>iOS app: <a href="mailto:fridgeup.ios@gmail.com">fridgeup.ios@gmail.com</a></p>
         <p>Android app: <a href="mailto:fridgeup.android@gmail.com">fridgeup.android@gmail.com</a></p>
+        <p>iOS app: <a href="mailto:fridgeup.ios@gmail.com">fridgeup.ios@gmail.com</a></p>
         <p style="margin-top: 8px;">Developer: Carmelo Sigilló</p>
     </div>
 
     <div class="footer">
         <p>© 2026 Carmelo Sigilló · FridgeUp!</p>
-        <p style="margin-top: 8px;">Made with ❤️ to reduce food waste</p>
+        <p style="margin-top: 8px;">Made to reduce food waste</p>
     </div>
 
 </div>
